@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Matana Styles | Handcrafted Elegance</title>
+    <title>Matana Styles | Boutique Experience</title>
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%230B3954%22 font-family=%22serif%22>M</text></svg>"
@@ -24,6 +24,7 @@
         background-color: var(--brand-cream);
         color: var(--text-dark);
         scroll-behavior: smooth;
+        overflow-x: hidden;
       }
 
       .font-serif {
@@ -33,13 +34,47 @@
         font-family: 'Dancing Script', cursive;
       }
 
-      .nav-blur {
+      /* Sticky Nav Styling */
+      .sticky-nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        transition: all 0.3s ease;
         backdrop-filter: blur(12px);
-        background-color: rgba(253, 249, 231, 0.85);
+        background-color: rgba(253, 249, 231, 0.9);
       }
 
-      .hoop-container {
-        filter: drop-shadow(0 20px 30px rgba(11, 57, 84, 0.15));
+      .nav-scrolled {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        box-shadow: 0 4px 20px rgba(11, 57, 84, 0.08);
+        background-color: rgba(253, 249, 231, 0.98);
+      }
+
+      /* Side Scrolling Carousel */
+      .product-carousel {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE/Edge */
+        padding-bottom: 2rem;
+        gap: 1.5rem;
+      }
+
+      .product-carousel::-webkit-scrollbar {
+        display: none; /* Chrome/Safari */
+      }
+
+      .carousel-item {
+        flex: 0 0 280px;
+        scroll-snap-align: center;
+      }
+
+      @media (min-width: 768px) {
+        .carousel-item {
+          flex: 0 0 320px;
+        }
       }
 
       .stitch-effect {
@@ -47,154 +82,151 @@
         letter-spacing: 1px;
       }
 
-      /* Testimonial Animation */
-      .testimonial-slide {
-        display: none;
-        animation: slideIn 0.5s ease-out;
+      .mobile-menu-drawer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
       }
-      .testimonial-slide.active {
-        display: block;
-      }
-
-      @keyframes slideIn {
-        from {
-          opacity: 0;
-          transform: translateX(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
-      }
-
-      .btn-gold {
-        background: linear-gradient(135deg, #d4af37 0%, #c5a059 100%);
-        transition: all 0.3s ease;
-      }
-      .btn-gold:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px -5px rgba(197, 160, 89, 0.4);
+      .mobile-menu-drawer.open {
+        max-height: 500px;
       }
     </style>
   </head>
   <body>
-    <nav class="fixed w-full z-50 nav-blur border-b border-stone-200">
+    <nav id="navbar" class="sticky-nav border-b border-stone-200">
       <div
-        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+        class="max-w-7xl mx-auto px-4 sm:px-8 py-5 flex justify-between items-center transition-all duration-300"
+        id="navContainer"
       >
         <div class="flex flex-col leading-none">
-          <span class="font-script text-3xl text-[--brand-blue]">Matana</span>
+          <span class="font-script text-2xl sm:text-3xl text-[--brand-blue]"
+            >Matana</span
+          >
           <span
-            class="text-[10px] tracking-[0.3em] font-bold uppercase text-[--brand-gold] mt-1"
+            class="text-[8px] sm:text-[10px] tracking-[0.3em] font-bold uppercase text-[--brand-gold] mt-1"
             >Styles</span
           >
         </div>
+
         <div
-          class="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-widest text-[--brand-blue]"
+          class="hidden md:flex space-x-8 text-[10px] font-bold uppercase tracking-widest text-[--brand-blue]"
         >
           <a href="#home" class="hover:text-[--brand-gold] transition">Home</a>
+          <a href="#products" class="hover:text-[--brand-gold] transition"
+            >Products</a
+          >
           <a href="#preview" class="hover:text-[--brand-gold] transition"
             >Customizer</a
           >
-          <a href="#products" class="hover:text-[--brand-gold] transition"
-            >Shop</a
-          >
           <a href="#about" class="hover:text-[--brand-gold] transition"
-            >Our Story</a
+            >About</a
           >
           <a href="#contact" class="hover:text-[--brand-gold] transition"
-            >Inquiry</a
+            >Contact</a
           >
         </div>
-        <a
-          href="#preview"
-          class="hidden md:block bg-[--brand-blue] text-white px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-tighter hover:bg-[--brand-gold] transition"
-          >Create Yours</a
+
+        <div class="flex items-center gap-4">
+          <button onclick="toggleMenu()" class="md:hidden text-[--brand-blue]">
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16m4 18h16"
+              ></path>
+            </svg>
+          </button>
+          <a
+            href="#preview"
+            class="hidden sm:block bg-[--brand-blue] text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-[--brand-gold] transition shadow-md"
+            >Start Creating</a
+          >
+        </div>
+      </div>
+
+      <div
+        id="mobileMenu"
+        class="mobile-menu-drawer md:hidden bg-white border-b border-stone-100"
+      >
+        <div
+          class="px-8 py-8 flex flex-col space-y-6 text-xs font-bold uppercase tracking-[0.2em] text-[--brand-blue]"
         >
+          <a href="#home" onclick="toggleMenu()">Home</a>
+          <a href="#products" onclick="toggleMenu()">Products</a>
+          <a href="#preview" onclick="toggleMenu()">Customizer</a>
+          <a href="#about" onclick="toggleMenu()">About</a>
+          <a href="#contact" onclick="toggleMenu()">Contact</a>
+        </div>
       </div>
     </nav>
 
-    <section id="home" class="pt-32 pb-20 px-6">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        <div class="space-y-8">
+    <section id="home" class="pt-20 pb-20 px-4 sm:px-8">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+        <div class="space-y-8 text-center lg:text-left">
           <h1
-            class="text-5xl md:text-7xl font-serif text-[--brand-blue] leading-tight"
+            class="text-5xl sm:text-7xl font-serif text-[--brand-blue] leading-tight"
           >
-            Your Signature, <br /><span class="text-[--brand-gold]"
-              >Stitched</span
+            Every Stitch <br /><span class="text-[--brand-gold]"
+              >Tells Your Story.</span
             >
-            with Love.
           </h1>
-          <p class="text-lg text-stone-600 leading-relaxed max-w-md">
-            We transform your names, dates, and memories into beautiful
-            handcrafted embroidery that lasts a lifetime.
+          <p class="text-stone-500 text-lg max-w-lg mx-auto lg:mx-0">
+            Discover personalized, handcrafted gifts designed to celebrate the
+            moments that matter most.
           </p>
-          <div class="flex gap-4">
-            <a
-              href="#preview"
-              class="btn-gold text-white px-8 py-4 rounded-xl font-bold text-sm shadow-lg"
-              >Try Live Preview</a
-            >
+          <div class="flex flex-wrap justify-center lg:justify-start gap-4">
             <a
               href="#products"
-              class="border-2 border-[--brand-blue] text-[--brand-blue] px-8 py-4 rounded-xl font-bold text-sm hover:bg-[--brand-blue] hover:text-white transition"
-              >View Shop</a
+              class="bg-[--brand-blue] text-white px-10 py-4 rounded-2xl font-bold text-sm shadow-xl hover:bg-[--brand-gold] transition-all"
+              >Explore Collections</a
+            >
+            <a
+              href="#preview"
+              class="bg-white text-[--brand-blue] border border-stone-200 px-10 py-4 rounded-2xl font-bold text-sm shadow-sm hover:bg-stone-50 transition-all"
+              >Try Customizer</a
             >
           </div>
         </div>
-        <div class="relative">
+        <div class="relative flex justify-center">
           <div
-            class="w-full aspect-square bg-white rounded-[3rem] shadow-2xl flex items-center justify-center p-12 border border-stone-100"
+            class="w-full max-w-md aspect-square bg-white rounded-[3rem] shadow-2xl flex items-center justify-center p-10 relative overflow-hidden"
           >
-            <svg viewBox="0 0 200 200" class="w-full h-full">
-              <defs>
-                <linearGradient
-                  id="goldGrad"
-                  x1="0%"
-                  y1="0%"
-                  x2="100%"
-                  y2="100%"
-                >
-                  <stop
-                    offset="0%"
-                    style="stop-color: #d4af37; stop-opacity: 1"
-                  />
-                  <stop
-                    offset="100%"
-                    style="stop-color: #c5a059; stop-opacity: 1"
-                  />
-                </linearGradient>
-              </defs>
+            <div
+              class="absolute inset-0 opacity-5"
+              style="
+                background-image: radial-gradient(
+                  circle,
+                  #0b3954 1px,
+                  transparent 1px
+                );
+                background-size: 20px 20px;
+              "
+            ></div>
+            <svg viewBox="0 0 200 200" class="w-full h-full relative z-10">
               <circle
                 cx="100"
                 cy="100"
-                r="85"
+                r="80"
                 fill="none"
-                stroke="url(#goldGrad)"
-                stroke-width="0.5"
-                stroke-dasharray="4 2"
+                stroke="#C5A059"
+                stroke-width="1"
+                stroke-dasharray="8 4"
               />
               <text
                 x="50%"
                 y="55%"
                 text-anchor="middle"
                 font-family="Dancing Script"
-                font-size="60"
+                font-size="50"
                 fill="#0B3954"
               >
                 Matana
-              </text>
-              <text
-                x="50%"
-                y="72%"
-                text-anchor="middle"
-                font-family="Inter"
-                font-size="10"
-                font-weight="bold"
-                letter-spacing="8"
-                fill="#C5A059"
-              >
-                STYLES
               </text>
             </svg>
           </div>
@@ -202,307 +234,301 @@
       </div>
     </section>
 
-    <section id="preview" class="py-24 px-6 bg-white">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl font-serif text-[--brand-blue] mb-4">
-            Live Embroidery Preview
-          </h2>
-          <p class="text-stone-500">
-            See how your name looks in our signature hand-stitched style.
-          </p>
+    <section id="products" class="py-24 bg-stone-50/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="flex justify-between items-end mb-12">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-serif text-[--brand-blue]">
+              Featured Gifts
+            </h2>
+            <p class="text-stone-400 mt-2">Swipe to explore our favorites</p>
+          </div>
+          <div class="flex gap-2">
+            <div class="w-8 h-1 bg-[--brand-gold] rounded-full"></div>
+            <div class="w-2 h-1 bg-stone-200 rounded-full"></div>
+          </div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-16 items-center">
-          <div class="space-y-8 bg-[--brand-cream] p-8 rounded-[2rem]">
+        <div class="product-carousel">
+          <div class="carousel-item">
+            <div
+              class="bg-white p-6 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 group border border-stone-100"
+            >
+              <div
+                class="aspect-square bg-[--brand-cream] rounded-[2rem] mb-6 flex items-center justify-center text-6xl group-hover:scale-105 transition-transform"
+              >
+                🧵
+              </div>
+              <h3 class="font-serif text-xl text-[--brand-blue]">
+                Floral Name Hoop
+              </h3>
+              <p class="text-stone-400 text-sm mt-2">
+                Custom hand-embroidery on linen.
+              </p>
+              <div
+                class="mt-6 pt-6 border-t border-stone-100 flex justify-between items-center"
+              >
+                <span class="font-bold text-[--brand-blue]">$45.00</span>
+                <button
+                  class="text-[--brand-gold] font-bold text-xs uppercase tracking-widest"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div
+              class="bg-white p-6 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 group border border-stone-100"
+            >
+              <div
+                class="aspect-square bg-[--brand-cream] rounded-[2rem] mb-6 flex items-center justify-center text-6xl group-hover:scale-105 transition-transform"
+              >
+                🎁
+              </div>
+              <h3 class="font-serif text-xl text-[--brand-blue]">
+                Deluxe Gift Box
+              </h3>
+              <p class="text-stone-400 text-sm mt-2">
+                Curated sets for any occasion.
+              </p>
+              <div
+                class="mt-6 pt-6 border-t border-stone-100 flex justify-between items-center"
+              >
+                <span class="font-bold text-[--brand-blue]">$85.00</span>
+                <button
+                  class="text-[--brand-gold] font-bold text-xs uppercase tracking-widest"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div
+              class="bg-white p-6 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 group border border-stone-100"
+            >
+              <div
+                class="aspect-square bg-[--brand-cream] rounded-[2rem] mb-6 flex items-center justify-center text-6xl group-hover:scale-105 transition-transform"
+              >
+                👜
+              </div>
+              <h3 class="font-serif text-xl text-[--brand-blue]">
+                Initials Tote Bag
+              </h3>
+              <p class="text-stone-400 text-sm mt-2">
+                Personalized heavy-duty canvas.
+              </p>
+              <div
+                class="mt-6 pt-6 border-t border-stone-100 flex justify-between items-center"
+              >
+                <span class="font-bold text-[--brand-blue]">$38.00</span>
+                <button
+                  class="text-[--brand-gold] font-bold text-xs uppercase tracking-widest"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div
+              class="bg-white p-6 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-500 group border border-stone-100"
+            >
+              <div
+                class="aspect-square bg-[--brand-cream] rounded-[2rem] mb-6 flex items-center justify-center text-6xl group-hover:scale-105 transition-transform"
+              >
+                🎄
+              </div>
+              <h3 class="font-serif text-xl text-[--brand-blue]">
+                Holiday Ornament
+              </h3>
+              <p class="text-stone-400 text-sm mt-2">
+                Heirloom quality festive decor.
+              </p>
+              <div
+                class="mt-6 pt-6 border-t border-stone-100 flex justify-between items-center"
+              >
+                <span class="font-bold text-[--brand-blue]">$25.00</span>
+                <button
+                  class="text-[--brand-gold] font-bold text-xs uppercase tracking-widest"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item w-4 opacity-0"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview" class="py-24 px-4 sm:px-8 bg-white">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div class="space-y-8 order-2 md:order-1">
+          <h2 class="text-4xl font-serif text-[--brand-blue]">Live Preview</h2>
+          <div class="space-y-6">
             <div class="space-y-2">
-              <label class="text-xs font-bold uppercase text-[--brand-blue]"
-                >Enter Custom Name</label
+              <label
+                class="text-[10px] font-bold uppercase tracking-widest text-stone-400"
+                >Custom Text</label
               >
               <input
                 type="text"
-                id="previewInput"
-                oninput="updateHoop()"
+                id="nameInput"
+                oninput="updatePreview()"
                 maxlength="15"
                 placeholder="Your Name"
-                class="w-full px-6 py-4 rounded-xl border-none focus:ring-2 focus:ring-[--brand-gold] outline-none text-lg"
+                class="w-full p-5 bg-stone-50 border-none rounded-2xl outline-none focus:ring-2 focus:ring-[--brand-gold] text-lg"
               />
             </div>
             <div class="space-y-4">
-              <label class="text-xs font-bold uppercase text-[--brand-blue]"
-                >Select Thread Color</label
+              <label
+                class="text-[10px] font-bold uppercase tracking-widest text-stone-400"
+                >Thread Color</label
               >
               <div class="flex gap-4">
                 <button
-                  onclick="changeThread('#0B3954')"
+                  onclick="changeColor('#0B3954')"
                   class="w-10 h-10 rounded-full border-4 border-white shadow-md bg-[#0B3954]"
                 ></button>
                 <button
-                  onclick="changeThread('#C5A059')"
+                  onclick="changeColor('#C5A059')"
                   class="w-10 h-10 rounded-full border-4 border-white shadow-md bg-[#C5A059]"
                 ></button>
                 <button
-                  onclick="changeThread('#9A3B3B')"
-                  class="w-10 h-10 rounded-full border-4 border-white shadow-md bg-[#9A3B3B]"
-                ></button>
-                <button
-                  onclick="changeThread('#4F6F52')"
-                  class="w-10 h-10 rounded-full border-4 border-white shadow-md bg-[#4F6F52]"
+                  onclick="changeColor('#5C6E58')"
+                  class="w-10 h-10 rounded-full border-4 border-white shadow-md bg-[#5C6E58]"
                 ></button>
               </div>
-            </div>
-            <button
-              class="w-full py-4 btn-gold text-white rounded-xl font-bold uppercase tracking-widest text-xs"
-            >
-              Request This Design
-            </button>
-          </div>
-
-          <div class="hoop-container flex justify-center">
-            <div
-              class="relative w-80 h-80 bg-[#FAF9F6] rounded-full border-[12px] border-[#D2B48C] shadow-inner flex items-center justify-center overflow-hidden"
-            >
-              <div
-                class="absolute inset-0 opacity-10"
-                style="
-                  background-image: radial-gradient(#000 1px, transparent 1px);
-                  background-size: 4px 4px;
-                "
-              ></div>
-              <div
-                id="hoopText"
-                class="font-script text-5xl text-[--brand-blue] text-center stitch-effect px-4 break-words"
-              >
-                Your Name
-              </div>
-              <div
-                class="absolute -top-1 left-1/2 -translate-x-1/2 w-8 h-4 bg-[#A98467] rounded-sm"
-              ></div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="products" class="py-24 px-6">
-      <div class="max-w-7xl mx-auto">
-        <div
-          class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6"
-        >
-          <div>
-            <h2 class="text-4xl font-serif text-[--brand-blue]">
-              Our Collections
-            </h2>
-            <p class="text-stone-500 mt-2">Every piece tells a story.</p>
-          </div>
+        <div class="flex justify-center order-1 md:order-2">
           <div
-            class="h-[1px] flex-grow bg-stone-200 mx-8 hidden md:block"
-          ></div>
-          <button
-            class="text-[--brand-gold] font-bold text-sm uppercase tracking-widest border-b-2 border-[--brand-gold]"
+            class="w-72 h-72 sm:w-80 sm:h-80 rounded-full border-[12px] border-[#D2B48C] bg-[#FAF9F6] shadow-inner relative flex items-center justify-center"
           >
-            View All Items
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div class="group cursor-pointer">
             <div
-              class="aspect-[4/5] bg-white rounded-3xl mb-6 shadow-sm overflow-hidden flex items-center justify-center text-6xl group-hover:shadow-xl transition-all duration-500 relative"
-            >
-              🧵
-              <div
-                class="absolute top-4 right-4 bg-[--brand-gold] text-white text-[10px] px-3 py-1 rounded-full font-bold uppercase"
-              >
-                Popular
-              </div>
-            </div>
-            <h3 class="font-serif text-xl text-[--brand-blue]">
-              Embroidery Hoops
-            </h3>
-            <p class="text-stone-400 text-sm mt-1">Starting from $45</p>
-          </div>
-          <div class="group cursor-pointer">
+              class="absolute inset-0 opacity-10"
+              style="
+                background-image: repeating-linear-gradient(
+                  0deg,
+                  transparent,
+                  transparent 1px,
+                  #000 1px,
+                  #000 2px
+                );
+                background-size: 100% 2px;
+              "
+            ></div>
             <div
-              class="aspect-[4/5] bg-white rounded-3xl mb-6 shadow-sm overflow-hidden flex items-center justify-center text-6xl group-hover:shadow-xl transition-all duration-500"
+              id="previewText"
+              class="font-script text-4xl sm:text-5xl text-[--brand-blue] text-center stitch-effect px-4"
             >
-              🎁
+              Your Name
             </div>
-            <h3 class="font-serif text-xl text-[--brand-blue]">Gift Boxes</h3>
-            <p class="text-stone-400 text-sm mt-1">Starting from $80</p>
-          </div>
-          <div class="group cursor-pointer">
             <div
-              class="aspect-[4/5] bg-white rounded-3xl mb-6 shadow-sm overflow-hidden flex items-center justify-center text-6xl group-hover:shadow-xl transition-all duration-500"
-            >
-              💼
-            </div>
-            <h3 class="font-serif text-xl text-[--brand-blue]">Bespoke Bags</h3>
-            <p class="text-stone-400 text-sm mt-1">Starting from $35</p>
-          </div>
-          <div class="group cursor-pointer">
-            <div
-              class="aspect-[4/5] bg-white rounded-3xl mb-6 shadow-sm overflow-hidden flex items-center justify-center text-6xl group-hover:shadow-xl transition-all duration-500"
-            >
-              ✨
-            </div>
-            <h3 class="font-serif text-xl text-[--brand-blue]">
-              Occasion Gifts
-            </h3>
-            <p class="text-stone-400 text-sm mt-1">Starting from $55</p>
+              class="absolute -top-1 left-1/2 -translate-x-1/2 w-6 h-3 bg-stone-400 rounded-sm"
+            ></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="testimonials" class="py-24 px-6 bg-[--brand-blue] text-white">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-3xl font-serif mb-12">Heartfelt Reviews</h2>
-        <div class="h-40 flex items-center justify-center">
-          <div id="t1" class="testimonial-slide active">
-            <p class="text-2xl italic font-light leading-relaxed">
-              "The embroidery quality is unmatched. It feels like a piece of
-              art."
-            </p>
-            <p
-              class="mt-6 text-[--brand-gold] font-bold uppercase tracking-widest text-xs"
-            >
-              - Sophia L.
-            </p>
-          </div>
-          <div id="t2" class="testimonial-slide">
-            <p class="text-2xl italic font-light leading-relaxed">
-              "Perfect gift for my wedding anniversary. The custom box was a
-              huge hit!"
-            </p>
-            <p
-              class="mt-6 text-[--brand-gold] font-bold uppercase tracking-widest text-xs"
-            >
-              - David M.
-            </p>
-          </div>
-          <div id="t3" class="testimonial-slide">
-            <p class="text-2xl italic font-light leading-relaxed">
-              "Matana Styles has a way of making simple thread look like magic."
-            </p>
-            <p
-              class="mt-6 text-[--brand-gold] font-bold uppercase tracking-widest text-xs"
-            >
-              - Isabella K.
-            </p>
-          </div>
-        </div>
+    <section id="about" class="py-24 px-4 sm:px-8 bg-[--brand-blue] text-white">
+      <div class="max-w-4xl mx-auto text-center space-y-6">
+        <h2 class="text-4xl font-serif">Artistry in Every Thread</h2>
+        <p class="text-stone-300 text-lg leading-relaxed">
+          Matana Styles was born out of a passion for turning simple fabric and
+          thread into meaningful connections. Each piece is hand-stitched with
+          patience and precision in our studio.
+        </p>
       </div>
     </section>
 
-    <section id="contact" class="py-24 px-6">
+    <footer id="contact" class="py-16 px-4 sm:px-8 border-t border-stone-200">
       <div
-        class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 bg-white p-8 rounded-[3rem] shadow-2xl"
+        class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12 text-center md:text-left"
       >
-        <div class="space-y-6">
-          <h2 class="text-4xl font-serif text-[--brand-blue]">
-            Let's Create Together
-          </h2>
-          <p class="text-stone-500">
-            Ready to start your custom project? Fill out the form and we'll
-            reach out to discuss your vision.
+        <div class="space-y-4">
+          <div class="font-script text-3xl text-[--brand-blue]">
+            Matana Styles
+          </div>
+          <p class="text-stone-400 text-sm">
+            Personalized handcrafted gifts for life's golden moments.
           </p>
-          <div class="space-y-4 pt-4">
+        </div>
+        <div class="space-y-4">
+          <h4
+            class="font-bold text-xs uppercase tracking-widest text-[--brand-blue]"
+          >
+            Quick Links
+          </h4>
+          <div class="flex flex-col space-y-2 text-sm text-stone-500">
+            <a href="#home">Home</a>
+            <a href="#products">Shop All</a>
+            <a href="#preview">Customizer</a>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <h4
+            class="font-bold text-xs uppercase tracking-widest text-[--brand-blue]"
+          >
+            Social
+          </h4>
+          <div class="flex justify-center md:justify-start gap-4">
             <div
-              class="flex items-center gap-4 text-sm font-bold text-[--brand-blue]"
+              class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-xs font-bold text-[--brand-blue]"
             >
-              <span
-                class="w-8 h-8 rounded-full bg-[--brand-cream] flex items-center justify-center"
-                >📍</span
-              >
-              Trivandrum, India / Local Shipping
+              IG
             </div>
             <div
-              class="flex items-center gap-4 text-sm font-bold text-[--brand-blue]"
+              class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-xs font-bold text-[--brand-blue]"
             >
-              <span
-                class="w-8 h-8 rounded-full bg-[--brand-cream] flex items-center justify-center"
-                >✉️</span
-              >
-              gifts@matanastyles.com
+              FB
             </div>
           </div>
         </div>
-        <form
-          onsubmit="event.preventDefault(); document.getElementById('success').classList.remove('hidden'); this.classList.add('hidden')"
-          class="space-y-4"
-        >
-          <input
-            type="text"
-            placeholder="Name"
-            required
-            class="w-full px-6 py-4 rounded-xl bg-stone-50 border-none outline-none focus:ring-2 focus:ring-[--brand-gold]"
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            required
-            class="w-full px-6 py-4 rounded-xl bg-stone-50 border-none outline-none focus:ring-2 focus:ring-[--brand-gold]"
-          />
-          <textarea
-            placeholder="Tell us about your gift ideas..."
-            rows="4"
-            required
-            class="w-full px-6 py-4 rounded-xl bg-stone-50 border-none outline-none focus:ring-2 focus:ring-[--brand-gold]"
-          ></textarea>
-          <button
-            type="submit"
-            class="w-full py-4 bg-[--brand-blue] text-white rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-[--brand-gold] transition"
-          >
-            Send Message
-          </button>
-        </form>
-        <div id="success" class="hidden text-center py-12 space-y-4">
-          <div class="text-5xl">✨</div>
-          <h3 class="text-2xl font-serif text-[--brand-blue]">
-            Inquiry Received!
-          </h3>
-          <p class="text-stone-500">We'll stitch back to you very soon.</p>
-        </div>
       </div>
-    </section>
-
-    <footer class="py-12 px-6 text-center border-t border-stone-200">
-      <div class="font-script text-3xl text-[--brand-blue]">Matana Styles</div>
-      <p class="text-xs uppercase tracking-widest text-stone-400 mt-4">
-        &copy; 2026 Crafted with Passion
-      </p>
+      <div
+        class="max-w-7xl mx-auto mt-12 pt-8 border-t border-stone-100 text-center text-[10px] uppercase tracking-widest text-stone-400"
+      >
+        &copy; 2026 Matana Styles. All Rights Reserved.
+      </div>
     </footer>
 
     <script>
-      // Live Preview Update
-      function updateHoop() {
-        const input = document.getElementById('previewInput');
-        const hoopText = document.getElementById('hoopText');
-        hoopText.innerText = input.value || 'Your Name';
+      // Sticky Nav Transformation
+      window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        const container = document.getElementById('navContainer');
+        if (window.scrollY > 50) {
+          nav.classList.add('nav-scrolled');
+          container.classList.remove('py-5');
+          container.classList.add('py-3');
+        } else {
+          nav.classList.remove('nav-scrolled');
+          container.classList.add('py-5');
+          container.classList.remove('py-3');
+        }
+      });
+
+      // Mobile Menu Toggle
+      function toggleMenu() {
+        const menu = document.getElementById('mobileMenu');
+        menu.classList.toggle('open');
       }
 
-      function changeThread(color) {
-        document.getElementById('hoopText').style.color = color;
+      // Live Preview Logic
+      function updatePreview() {
+        const input = document.getElementById('nameInput');
+        const preview = document.getElementById('previewText');
+        preview.innerText = input.value || 'Your Name';
       }
 
-      // Testimonial Slider
-      let slideIdx = 0;
-      const slides = document.querySelectorAll('.testimonial-slide');
-
-      function rotateTestimonials() {
-        slides[slideIdx].classList.remove('active');
-        slideIdx = (slideIdx + 1) % slides.length;
-        slides[slideIdx].classList.add('active');
+      function changeColor(hex) {
+        document.getElementById('previewText').style.color = hex;
       }
-      setInterval(rotateTestimonials, 4000);
-
-      // Mobile Menu Placeholder (Simplified)
-      window.onscroll = function () {
-        const nav = document.querySelector('nav');
-        if (window.scrollY > 50) nav.classList.add('shadow-md');
-        else nav.classList.remove('shadow-md');
-      };
     </script>
   </body>
 </html>
